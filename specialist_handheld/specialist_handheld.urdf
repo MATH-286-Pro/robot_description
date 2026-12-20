@@ -1,0 +1,658 @@
+<robot name="specialist_handheld">
+
+  <material name="steel_gray">
+    <color rgba="0.603922 0.647059 0.686275 1" />
+  </material>
+
+  <material name="dark_gray">
+    <color rgba="0.2 0.2 0.2 1" />
+  </material>
+
+  <material name="charcoal">
+    <color rgba="0.0980392 0.0980392 0.0980392 1" />
+  </material>
+
+  <material name="medium_gray">
+    <color rgba="0.34902 0.34902 0.34902 1" />
+  </material>
+
+  <material name="yellow">
+    <color rgba="0.952941 0.901961 0 1" />
+  </material>
+
+  <material name="black">
+    <color rgba="0 0 0 1" />
+  </material>
+
+  <material name="slate_gray">
+    <color rgba="0.262745 0.282353 0.301961 1" />
+  </material>
+
+  <material name="apriltag_white">
+    <color rgba="1 1 1 1" />
+  </material>
+  <material name="apriltag_black">
+    <color rgba="0 0 0 1" />
+  </material>
+  <!-- Link base -->
+  <link name="base">
+    <inertial>
+      <origin xyz="-0.0190715 -0.000146946 -0.022729" rpy="0 0 0" />
+      <mass value="0.108801" />
+      <inertia ixx="4.31315e-05" ixy="-4.10177e-07" ixz="-1.32e-05" iyy="5.37705e-05" iyz="-3.6739e-08" izz="5.61312e-05" />
+    </inertial>
+    <!-- Part hex_socket_head_cap_screw_m3x0_50_x_25 -->
+    <visual>
+      <origin xyz="-0.018 -0.0125 -0" rpy="0 0 3.14159" />
+      <geometry>
+        <mesh filename="meshes/hex_socket_head_cap_screw_m3x0_50_x_25.stl" />
+      </geometry>
+      <material name="steel_gray"/>
+    </visual>
+    <!-- Part base_top_handheld -->
+    <visual>
+      <origin xyz="-0 -0 -0" rpy="0 -0 -1.5708" />
+      <geometry>
+        <mesh filename="meshes/base_top_handheld.stl" />
+      </geometry>
+      <material name="dark_gray"/>
+    </visual>
+    <!-- Part hex_nut_grade_a___b_m3x0_5 -->
+    <visual>
+      <origin xyz="-0.018 -0.0125 -0.0252" rpy="3.14159 0 3.14159" />
+      <geometry>
+        <mesh filename="meshes/hex_nut_grade_a___b_m3x0_5.stl" />
+      </geometry>
+      <material name="steel_gray"/>
+    </visual>
+    <!-- Part base_bottom_handheld -->
+    <collision>
+      <origin xyz="-0.005 -0 -0.014" rpy="1.5708 1.5708 0" />
+      <geometry>
+        <box size="0.028 0.0385 0.05" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.00095 -0 -0.02416" rpy="3.14002 1.22156 -0.00157079" />
+      <geometry>
+        <box size="0.01665 0.05 0.02853" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.03091 -0 -0.02005" rpy="3.14002 1.22156 -0.00157079" />
+      <geometry>
+        <box size="0.04616 0.05002 0.02853" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.05252 -0 -0.04406" rpy="3.14002 1.22156 -0.00157079" />
+      <geometry>
+        <box size="0.01583 0.05001 0.02853" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.0374 -0 0.00794" rpy="3.14159 0.349066 0" />
+      <geometry>
+        <box size="0.02275 0.046 0.1135" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.02499 -0 0.04202" rpy="0 -0 -1.5708" />
+      <geometry>
+        <sphere radius="0.01581" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="-0 -0 -0" rpy="0 -0 -1.5708" />
+      <geometry>
+        <mesh filename="meshes/base_bottom_handheld.stl" />
+      </geometry>
+      <material name="dark_gray"/>
+    </visual>
+    <!-- Part hex_nut_grade_a___b_m3x0_5_2 -->
+    <visual>
+      <origin xyz="-0.018 0.0125 -0.0252" rpy="3.14159 0 3.14159" />
+      <geometry>
+        <mesh filename="meshes/hex_nut_grade_a___b_m3x0_5.stl" />
+      </geometry>
+      <material name="steel_gray"/>
+    </visual>
+    <!-- Part hex_socket_head_cap_screw_m3x0_50_x_25_2 -->
+    <visual>
+      <origin xyz="-0.018 0.0125 -0" rpy="0 0 3.14159" />
+      <geometry>
+        <mesh filename="meshes/hex_socket_head_cap_screw_m3x0_50_x_25.stl" />
+      </geometry>
+      <material name="steel_gray"/>
+    </visual>
+  </link>
+  <!-- Frame base_tag (dummy link + fixed joint) -->
+  <link name="base_tag">
+    <origin xyz="0 0 0" rpy="0 -0 0" />
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.001" />
+      <inertia ixx="1e-9" ixy="0" ixz="0" iyy="1e-9" iyz="0" izz="1e-9" />
+    </inertial>
+    <!-- tagStandard41h12 ID 2000, 20 mm sticker, +Z outward -->
+    <visual>
+      <geometry>
+        <mesh filename="meshes/apriltag_white.stl" />
+      </geometry>
+      <material name="apriltag_white" />
+    </visual>
+    <visual>
+      <geometry>
+        <mesh filename="meshes/apriltag_2000.stl" />
+      </geometry>
+      <material name="apriltag_black" />
+    </visual>
+  </link>
+  <joint name="base_tag_frame" type="fixed">
+    <origin xyz="0 -0 -0" rpy="0 -0 0" />
+    <parent link="base" />
+    <child link="base_tag" />
+    <axis xyz="0 0 0" />
+  </joint>
+  <!-- Midpoint of the leading contact edge at closed fingertips (q = 0). +X forward, +Y left, +Z up. -->
+  <link name="tcp_tracking_link">
+    <inertial>
+      <mass value="0.000001" />
+      <inertia ixx="1e-12" iyy="1e-12" izz="1e-12" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+  </link>
+  <joint name="tcp_frame" type="fixed">
+    <origin xyz="0.109391 0 -0.018" rpy="0 0 0" />
+    <parent link="base" />
+    <child link="tcp_tracking_link" />
+  </joint>
+  <!-- Quest grip pivot, expressed in the grasp TCP frame (metres). -->
+  <link name="teleop_tracking_link">
+    <inertial>
+      <mass value="0.000001" />
+      <inertia ixx="1e-12" iyy="1e-12" izz="1e-12" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+  </link>
+  <joint name="teleop_frame" type="fixed">
+    <origin xyz="-0.100 0 0" rpy="0 0 0" />
+    <parent link="tcp_tracking_link" />
+    <child link="teleop_tracking_link" />
+  </joint>
+  <!-- Frame camera (dummy link + fixed joint) -->
+  <link name="camera">
+    <origin xyz="0 0 0" rpy="0 -0 0" />
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.001" />
+      <inertia ixx="1e-9" ixy="0" ixz="0" iyy="1e-9" iyz="0" izz="1e-9" />
+    </inertial>
+  </link>
+  <joint name="camera_frame" type="fixed">
+    <origin xyz="-0.025 -0 0.042" rpy="0 0.349066 0" />
+    <parent link="base" />
+    <child link="camera" />
+    <axis xyz="0 0 0" />
+  </joint>
+  <!-- Link insta_360_x3 -->
+  <link name="insta_360_x3">
+    <inertial>
+      <origin xyz="0.000525667 -0.000152311 0.0574106" rpy="0 0 0" />
+      <mass value="0.138" />
+      <inertia ixx="0.000168042" ixy="1.6424e-08" ixz="7.81268e-07" iyy="0.00015128" iyz="-2.03035e-07" izz="2.70181e-05" />
+    </inertial>
+    <!-- Part x3_screen -->
+    <visual>
+      <origin xyz="0 0 0" rpy="-0 -0 -1.5708" />
+      <geometry>
+        <mesh filename="meshes/x3_screen.stl" />
+      </geometry>
+      <material name="charcoal"/>
+    </visual>
+    <!-- Part x3_lens -->
+    <visual>
+      <origin xyz="0 0 0" rpy="-0 -0 -1.5708" />
+      <geometry>
+        <mesh filename="meshes/x3_lens.stl" />
+      </geometry>
+      <material name="charcoal"/>
+    </visual>
+    <!-- Part x3_body -->
+    <visual>
+      <origin xyz="0 0 0" rpy="-0 -0 -1.5708" />
+      <geometry>
+        <mesh filename="meshes/x3_body.stl" />
+      </geometry>
+      <material name="medium_gray"/>
+    </visual>
+  </link>
+  <!-- Joint from base to insta_360_x3 -->
+  <joint name="camera" type="fixed">
+    <origin xyz="-0.0568079 -0 -0.0453914" rpy="-0 0.349066 0" />
+    <parent link="base" />
+    <child link="insta_360_x3" />
+    <axis xyz="0 0 1" />
+    <limit effort="3" velocity="100" />
+  </joint>
+  <!-- Link left_finger -->
+  <link name="left_finger">
+    <inertial>
+      <origin xyz="0.0357084 0.0143746 -0.00937997" rpy="0 0 0" />
+      <mass value="0.0362265" />
+      <inertia ixx="5.17528e-06" ixy="1.13223e-07" ixz="2.06202e-06" iyy="3.08594e-05" iyz="-1.77347e-07" izz="3.14208e-05" />
+    </inertial>
+    <!-- Part hex_socket_countersunk_head_screw_m3x0_5_x_10 -->
+    <visual>
+      <origin xyz="0.062 0.0175 -0.01" rpy="-1.5708 1.5708 0" />
+      <geometry>
+        <mesh filename="meshes/hex_socket_countersunk_head_screw_m3x0_5_x_10.stl" />
+      </geometry>
+      <material name="steel_gray"/>
+    </visual>
+    <!-- Part left_tip -->
+    <visual>
+      <origin xyz="0 -0.0125 0.008" rpy="0 -0 -1.5708" />
+      <geometry>
+        <mesh filename="meshes/left_tip.stl" />
+      </geometry>
+      <material name="yellow"/>
+    </visual>
+    <collision>
+      <origin xyz="0 -0.0125 0.008" rpy="0 -0 -1.5708" />
+      <geometry>
+        <mesh filename="meshes/left_tip_00000.stl" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 -0.0125 0.008" rpy="0 -0 -1.5708" />
+      <geometry>
+        <mesh filename="meshes/left_tip_00001.stl" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 -0.0125 0.008" rpy="0 -0 -1.5708" />
+      <geometry>
+        <mesh filename="meshes/left_tip_00002.stl" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 -0.0125 0.008" rpy="0 -0 -1.5708" />
+      <geometry>
+        <mesh filename="meshes/left_tip_00003.stl" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 -0.0125 0.008" rpy="0 -0 -1.5708" />
+      <geometry>
+        <mesh filename="meshes/left_tip_00004.stl" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 -0.0125 0.008" rpy="0 -0 -1.5708" />
+      <geometry>
+        <mesh filename="meshes/left_tip_00005.stl" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 -0.0125 0.008" rpy="0 -0 -1.5708" />
+      <geometry>
+        <mesh filename="meshes/left_tip_00006.stl" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 -0.0125 0.008" rpy="0 -0 -1.5708" />
+      <geometry>
+        <mesh filename="meshes/left_tip_00007.stl" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 -0.0125 0.008" rpy="0 -0 -1.5708" />
+      <geometry>
+        <mesh filename="meshes/left_tip_00008.stl" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 -0.0125 0.008" rpy="0 -0 -1.5708" />
+      <geometry>
+        <mesh filename="meshes/left_tip_00009.stl" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 -0.0125 0.008" rpy="0 -0 -1.5708" />
+      <geometry>
+        <mesh filename="meshes/left_tip_00010.stl" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 -0.0125 0.008" rpy="0 -0 -1.5708" />
+      <geometry>
+        <mesh filename="meshes/left_tip_00011.stl" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 -0.0125 0.008" rpy="0 -0 -1.5708" />
+      <geometry>
+        <mesh filename="meshes/left_tip_00012.stl" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 -0.0125 0.008" rpy="0 -0 -1.5708" />
+      <geometry>
+        <mesh filename="meshes/left_tip_00013.stl" />
+      </geometry>
+    </collision>
+    <!-- Part left_finger_handheld -->
+    <collision>
+      <origin xyz="0.00247 0.013575 -0.00489" rpy="0 -0 -1.5708" />
+      <geometry>
+        <box size="0.04115 0.0262 0.00978" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.04279 0.02102 -0.00489" rpy="0 -0 -1.5708" />
+      <geometry>
+        <box size="0.02696 0.05442 0.00978" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.04645 0.016 -0.0252" rpy="0.347495 -0 -1.5708" />
+      <geometry>
+        <box size="0.007 0.04042 0.015" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0 -0.0125 0.008" rpy="0 -0 -1.5708" />
+      <geometry>
+        <mesh filename="meshes/left_finger_handheld.stl" />
+      </geometry>
+      <material name="dark_gray"/>
+    </visual>
+    <!-- Part hex_socket_countersunk_head_screw_m3x0_5_x_10_2 -->
+    <visual>
+      <origin xyz="0.032 0.0175 -0.01" rpy="-1.5708 1.5708 0" />
+      <geometry>
+        <mesh filename="meshes/hex_socket_countersunk_head_screw_m3x0_5_x_10.stl" />
+      </geometry>
+      <material name="steel_gray"/>
+    </visual>
+    <!-- Part left_tip_grip_tape -->
+    <visual>
+      <origin xyz="0 -0.0125 0.008" rpy="0 -0 -1.5708" />
+      <geometry>
+        <mesh filename="meshes/left_tip_grip_tape.stl" />
+      </geometry>
+      <material name="black"/>
+    </visual>
+    <!-- Part left_nail -->
+    <visual>
+      <origin xyz="0 -0.0125 0.008" rpy="-0 -0 -1.5708" />
+      <geometry>
+        <mesh filename="meshes/left_nail.stl" />
+      </geometry>
+      <material name="slate_gray"/>
+    </visual>
+    <!-- Part hex_nut_grade_a___b_m3x0_5_3 -->
+    <visual>
+      <origin xyz="0.032 0.0083 -0.01" rpy="1.5708 1.5708 0" />
+      <geometry>
+        <mesh filename="meshes/hex_nut_grade_a___b_m3x0_5.stl" />
+      </geometry>
+      <material name="steel_gray"/>
+    </visual>
+    <!-- Part hex_nut_grade_a___b_m3x0_5_4 -->
+    <visual>
+      <origin xyz="0.062 0.0083 -0.01" rpy="1.5708 1.5708 0" />
+      <geometry>
+        <mesh filename="meshes/hex_nut_grade_a___b_m3x0_5.stl" />
+      </geometry>
+      <material name="steel_gray"/>
+    </visual>
+  </link>
+  <!-- Frame left_finger_tag (dummy link + fixed joint) -->
+  <link name="left_finger_tag">
+    <origin xyz="0 0 0" rpy="0 -0 0" />
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.001" />
+      <inertia ixx="1e-9" ixy="0" ixz="0" iyy="1e-9" iyz="0" izz="1e-9" />
+    </inertial>
+    <!-- tagStandard41h12 ID 2001, 20 mm sticker, +Z outward -->
+    <visual>
+      <geometry>
+        <mesh filename="meshes/apriltag_white.stl" />
+      </geometry>
+      <material name="apriltag_white" />
+    </visual>
+    <visual>
+      <geometry>
+        <mesh filename="meshes/apriltag_2001.stl" />
+      </geometry>
+      <material name="apriltag_black" />
+    </visual>
+  </link>
+  <joint name="left_finger_tag_frame" type="fixed">
+    <origin xyz="0.04 0.0225 0" rpy="0 -0 -0" />
+    <parent link="left_finger" />
+    <child link="left_finger_tag" />
+    <axis xyz="0 0 0" />
+  </joint>
+  <!-- Joint from base to left_finger -->
+  <joint name="left_finger" type="revolute">
+    <origin xyz="0 0.0125 -0.008" rpy="0 0 -0.1517168" />
+    <parent link="base" />
+    <child link="left_finger" />
+    <axis xyz="0 0 1" />
+    <limit effort="3" velocity="100" lower="0" upper="0.8498488" />
+    <mimic joint="right_finger" multiplier="1.0" />
+  </joint>
+  <!-- Link right_finger -->
+  <link name="right_finger">
+    <inertial>
+      <origin xyz="0.0357756 -0.0144186 -0.0093882" rpy="0 0 0" />
+      <mass value="0.0361589" />
+      <inertia ixx="5.13603e-06" ixy="-1.70286e-07" ixz="2.0513e-06" iyy="3.07662e-05" iyz="1.84352e-07" izz="3.12922e-05" />
+    </inertial>
+    <!-- Part right_nail -->
+    <visual>
+      <origin xyz="0 0.0125 0.008" rpy="-0 -0 -1.5708" />
+      <geometry>
+        <mesh filename="meshes/right_nail.stl" />
+      </geometry>
+      <material name="slate_gray"/>
+    </visual>
+    <!-- Part right_tip -->
+    <visual>
+      <origin xyz="0 0.0125 0.008" rpy="0 0 -1.5708" />
+      <geometry>
+        <mesh filename="meshes/right_tip.stl" />
+      </geometry>
+      <material name="yellow"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0.0125 0.008" rpy="0 0 -1.5708" />
+      <geometry>
+        <mesh filename="meshes/right_tip_00000.stl" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0.0125 0.008" rpy="0 0 -1.5708" />
+      <geometry>
+        <mesh filename="meshes/right_tip_00001.stl" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0.0125 0.008" rpy="0 0 -1.5708" />
+      <geometry>
+        <mesh filename="meshes/right_tip_00002.stl" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0.0125 0.008" rpy="0 0 -1.5708" />
+      <geometry>
+        <mesh filename="meshes/right_tip_00003.stl" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0.0125 0.008" rpy="0 0 -1.5708" />
+      <geometry>
+        <mesh filename="meshes/right_tip_00004.stl" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0.0125 0.008" rpy="0 0 -1.5708" />
+      <geometry>
+        <mesh filename="meshes/right_tip_00005.stl" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0.0125 0.008" rpy="0 0 -1.5708" />
+      <geometry>
+        <mesh filename="meshes/right_tip_00006.stl" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0.0125 0.008" rpy="0 0 -1.5708" />
+      <geometry>
+        <mesh filename="meshes/right_tip_00007.stl" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0.0125 0.008" rpy="0 0 -1.5708" />
+      <geometry>
+        <mesh filename="meshes/right_tip_00008.stl" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0.0125 0.008" rpy="0 0 -1.5708" />
+      <geometry>
+        <mesh filename="meshes/right_tip_00009.stl" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0.0125 0.008" rpy="0 0 -1.5708" />
+      <geometry>
+        <mesh filename="meshes/right_tip_00010.stl" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0.0125 0.008" rpy="0 0 -1.5708" />
+      <geometry>
+        <mesh filename="meshes/right_tip_00011.stl" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0.0125 0.008" rpy="0 0 -1.5708" />
+      <geometry>
+        <mesh filename="meshes/right_tip_00012.stl" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0.0125 0.008" rpy="0 0 -1.5708" />
+      <geometry>
+        <mesh filename="meshes/right_tip_00013.stl" />
+      </geometry>
+    </collision>
+    <!-- Part right_finger_handheld -->
+    <collision>
+      <origin xyz="0.00258 -0.01357 -0.00489" rpy="0 0 -1.5708" />
+      <geometry>
+        <box size="0.04114 0.02616 0.00978" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.04283 -0.02119 -0.00489" rpy="0 0 -1.5708" />
+      <geometry>
+        <box size="0.02662 0.05434 0.00978" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.04645 -0.016 -0.0252" rpy="0.347495 0 -1.5708" />
+      <geometry>
+        <box size="0.007 0.04042 0.015" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0 0.0125 0.008" rpy="0 0 -1.5708" />
+      <geometry>
+        <mesh filename="meshes/right_finger_handheld.stl" />
+      </geometry>
+      <material name="dark_gray"/>
+    </visual>
+    <!-- Part hex_nut_grade_a___b_m3x0_5_5 -->
+    <visual>
+      <origin xyz="0.032 -0.0083 -0.01" rpy="-1.5708 1.5708 0" />
+      <geometry>
+        <mesh filename="meshes/hex_nut_grade_a___b_m3x0_5.stl" />
+      </geometry>
+      <material name="steel_gray"/>
+    </visual>
+    <!-- Part hex_nut_grade_a___b_m3x0_5_6 -->
+    <visual>
+      <origin xyz="0.062 -0.0083 -0.01" rpy="-1.5708 1.5708 0" />
+      <geometry>
+        <mesh filename="meshes/hex_nut_grade_a___b_m3x0_5.stl" />
+      </geometry>
+      <material name="steel_gray"/>
+    </visual>
+    <!-- Part hex_socket_countersunk_head_screw_m3x0_5_x_10_3 -->
+    <visual>
+      <origin xyz="0.032 -0.0175 -0.01" rpy="1.5708 1.5708 0" />
+      <geometry>
+        <mesh filename="meshes/hex_socket_countersunk_head_screw_m3x0_5_x_10.stl" />
+      </geometry>
+      <material name="steel_gray"/>
+    </visual>
+    <!-- Part hex_socket_countersunk_head_screw_m3x0_5_x_10_4 -->
+    <visual>
+      <origin xyz="0.062 -0.0175 -0.01" rpy="1.5708 1.5708 0" />
+      <geometry>
+        <mesh filename="meshes/hex_socket_countersunk_head_screw_m3x0_5_x_10.stl" />
+      </geometry>
+      <material name="steel_gray"/>
+    </visual>
+    <!-- Part right_tip_grip_tape -->
+    <visual>
+      <origin xyz="0 0.0125 0.008" rpy="0 0 -1.5708" />
+      <geometry>
+        <mesh filename="meshes/right_tip_grip_tape.stl" />
+      </geometry>
+      <material name="black"/>
+    </visual>
+  </link>
+  <!-- Frame right_finger_tag (dummy link + fixed joint) -->
+  <link name="right_finger_tag">
+    <origin xyz="0 0 0" rpy="0 -0 0" />
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.001" />
+      <inertia ixx="1e-9" ixy="0" ixz="0" iyy="1e-9" iyz="0" izz="1e-9" />
+    </inertial>
+    <!-- tagStandard41h12 ID 2002, 20 mm sticker, +Z outward -->
+    <visual>
+      <geometry>
+        <mesh filename="meshes/apriltag_white.stl" />
+      </geometry>
+      <material name="apriltag_white" />
+    </visual>
+    <visual>
+      <geometry>
+        <mesh filename="meshes/apriltag_2002.stl" />
+      </geometry>
+      <material name="apriltag_black" />
+    </visual>
+  </link>
+  <joint name="right_finger_tag_frame" type="fixed">
+    <origin xyz="0.04 -0.0225 0" rpy="0 -0 0" />
+    <parent link="right_finger" />
+    <child link="right_finger_tag" />
+    <axis xyz="0 0 0" />
+  </joint>
+  <!-- Joint from base to right_finger -->
+  <joint name="right_finger" type="revolute">
+    <origin xyz="0 -0.0125 -0.008" rpy="0 0 0.1517168" />
+    <parent link="base" />
+    <child link="right_finger" />
+    <axis xyz="0 0 -1" />
+    <limit effort="3" velocity="100" lower="0" upper="0.8498488" />
+    <dynamics friction="0.02" />
+  </joint>
+</robot>
