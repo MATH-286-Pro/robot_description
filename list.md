@@ -4,6 +4,7 @@ Repository links point to earlier versions of the models. Local files may includ
 
 | Model | Source and references |
 | --- | --- |
+| `a2` | [Unitree A2 meshes](https://github.com/unitreerobotics/unitree_ros/tree/5994d4faef0a9cadd3287f8de0199a67eeb2a259/robots/a2_description/meshes) · [Repository URDF](https://github.com/MATH-286-Pro/robot_description/blob/fbfbd243f0572c5c1b86f83e43e6d412eb0f2715/urdf/a2-vx300s/a2.urdf) |
 | `trossen_vx300s` | [MuJoCo MJCF](https://github.com/google-deepmind/mujoco_menagerie/tree/main/trossen_vx300s) · [Interbotix Xacro](https://github.com/Interbotix/interbotix_ros_manipulators/blob/main/interbotix_ros_xsarms/interbotix_xsarm_descriptions/urdf/vx300s.urdf.xacro) · [Repository URDF](https://github.com/MATH-286-Pro/robot_description/blob/fbfbd243f0572c5c1b86f83e43e6d412eb0f2715/urdf/a2-vx300s/vx300s.urdf) |
 
 ## License for trossen_vx300s
