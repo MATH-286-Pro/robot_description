@@ -1,6 +1,6 @@
 ---
 name: robot-description
-description: 在 robot_description 仓库新增、重命名或整理机器人和夹爪模型时使用，涵盖 URDF、MJCF 的命名、夹爪 TCP 与轨迹复用、夹爪零位与开合方向、URDF 材质复用、质量与惯量检查、Isaac Lab 导入前检查和资源路径检查。
+description: 在 robot_description 仓库新增、重命名或整理机器人和夹爪模型时使用，涵盖 URDF、MJCF 的命名、网格局部坐标系、夹爪 TCP 与轨迹复用、夹爪零位与开合方向、URDF 材质复用、质量与惯量检查、Isaac Lab 导入前检查和资源路径检查。
 ---
 
 # 模型命名
@@ -9,6 +9,13 @@ description: 在 robot_description 仓库新增、重命名或整理机器人和
 - 在模型目录顶层放置同名的 .urdf、.xml 和预览 .png（如有）。URDF 的 robot name 与 MJCF 的 mujoco model 均使用目录名。保留专用变体 `umi_gripper_mjcf.urdf`，其内部名称仍为 `umi_gripper`。
 - 改名时更新本地路径引用和 list.md 的本地名称，保留上游网址中的原始路径。保持 link、joint 和 mesh 标识不变。
 - 用相机挂载 link 的坐标系原点表示相机位置。第一视角相机使用 `ego_camera_tracking_link`，左腕相机使用 `l_wrist_camera_tracking_link`，右腕相机使用 `r_wrist_camera_tracking_link`。导入 Isaac Lab 等环境后，检查对应的挂载坐标系仍可按名称定位，供后续挂载相机。
+
+# 网格局部坐标系
+
+- 新建或统一机器人网格时，采用右手系，局部 +X 朝前、+Y 朝左、+Z 朝上。转动件以关节转轴上的关节原点为局部原点，移动件以零位安装点为原点。固定附件可与所属部件共用坐标系。
+- 导出 STL 时把建模软件的轴向修正应用到顶点和法线，保持单位、比例及关节枢轴。默认让 visual 和 collision 的 origin 使用零位移、零旋转。joint 的 origin 保留真实安装位姿和机械零位。相机光学系和 TCP 等功能坐标系保留各自约定。
+- 转换已有模型时，若新坐标为 p_new = R p_old 且原点不变，同步旋转网格、关节轴和质心。用 I_new = R I_old Rᵀ 转换在 link 系中表达的质心惯量。若惯量用独立惯性系表达，可改该系的姿态，避免重复旋转。同步补偿父子关节和附件的相对位姿，检查配套 MJCF。
+- 在零位、中间位和最大开度对比转换前后的世界坐标，包括可视与碰撞网格、质心、惯量、指尖、相机和 TCP。确认关节方向和行程保持一致。
 
 # 夹爪 TCP 与轨迹复用
 
